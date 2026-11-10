@@ -76,8 +76,8 @@
   },
   {
     "file": "source/source-backup-prepare.sh",
-    "sha256": "6fb5f7ac84a54aec0b4faba3df6f7888134aff7737fc4294465cba542ad7e64d",
-    "comparison": "matches installed source after literal anonymization"
+    "sha256": "5a0fe2664ed7c02c3bb07b06c2ae85a8ca2bccb7cb011d60e74ae2bfcc953d9a",
+    "comparison": "anonymized installed source plus documented live-rsync protection for filesystem and Docker-volume copies"
   },
   {
     "file": "source/config/source-backup.conf",

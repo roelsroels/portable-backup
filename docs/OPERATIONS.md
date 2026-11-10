@@ -59,3 +59,7 @@ The local process check cannot establish that remote clients are idle. Never use
 ## Cache and concurrency
 
 The shared library supplies `HOME=${HOME:-/root}` and `XDG_CACHE_HOME=${XDG_CACHE_HOME:-${HOME}/.cache}`. The service drop-in supplies the same values explicitly. All administration/report calls use that library. Per-host coordinator locking and separate remote preparation locking are preserved. There is no new global lock or stream protocol.
+
+## Live-copy rsync handling
+
+Both local (`bin/rb-prepare-local`) and remote (`source/source-backup-prepare.sh`) preparation warn and continue only for rsync exit 24 (source files vanished during a live copy). This applies to filesystem and Docker/named-volume copies. All other nonzero rsync codes abort preparation; completed-export transfers remain strict.

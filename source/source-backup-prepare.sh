@@ -30,11 +30,32 @@ trap cleanup ERR INT TERM
 rm -rf "$NEW"
 mkdir -p "$NEW"/{filesystem,exports,metadata,docker-volumes}
 
+# Only vanished source files (exit 24) are non-fatal during live copies.
+run_rsync_live_copy() {
+  local rc=0
+
+  rsync "$@" || rc=$?
+
+  case "$rc" in
+    0)
+      return 0
+      ;;
+    24)
+      log "WARNING: rsync reported source files that vanished during a live copy; continuing"
+      return 0
+      ;;
+    *)
+      log "ERROR: rsync failed with exit status $rc"
+      return "$rc"
+      ;;
+  esac
+}
+
 copy_path() {
   local src="$1"
   [[ -e "$src" || -L "$src" ]] || return 0
   log "Copying $src"
-  rsync -aHAX --numeric-ids --relative "$src" "$NEW/filesystem/"
+  run_rsync_live_copy -aHAX --numeric-ids --relative "$src" "$NEW/filesystem/"
 }
 
 log "Preparing server-a export"
@@ -120,7 +141,7 @@ if [[ "$BACKUP_DOCKER" == yes ]] && have docker; then
     mp="$(docker volume inspect --format '{{.Mountpoint}}' "$vol")"
     [[ -d "$mp" ]] || continue
     mkdir -p "$NEW/docker-volumes/$vol"
-    rsync -aHAX --numeric-ids "$mp/" "$NEW/docker-volumes/$vol/"
+    run_rsync_live_copy -aHAX --numeric-ids "$mp/" "$NEW/docker-volumes/$vol/"
     docker volume inspect "$vol" > "$NEW/exports/docker/volume-${vol}.json"
   done < <(docker volume ls -q)
 

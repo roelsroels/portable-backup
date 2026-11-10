@@ -108,3 +108,7 @@ Keep repository passwords and recovery instructions offline, and maintain an ind
 - [Contributing](CONTRIBUTING.md)
 
 MIT licensed. See [LICENSE](LICENSE).
+
+## Live-copy rsync handling
+
+Both local (`bin/rb-prepare-local`) and remote (`source/source-backup-prepare.sh`) preparation warn and continue only for rsync exit 24 (source files vanished during a live copy). This applies to filesystem and Docker/named-volume copies. All other nonzero rsync codes abort preparation; completed-export transfers remain strict.

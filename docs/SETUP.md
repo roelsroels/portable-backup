@@ -72,3 +72,9 @@ Schedules are preserved: remote backup at 03:15, local backup at 04:15, each wit
 ## Upgrade / removal
 
 Stop timers and wait for jobs before replacing installed code. Preserve a private copy for rollback; the installer updates runtime scripts/units and preserves existing configs. To remove a source, stop/disable its timer, remove its config and adjust the two explicit host lists in `bin/backup`, then revoke its SSH/sudo access. Repository deletion is a separate decision. Uninstall by disabling units and removing framework files only after retaining recovery credentials; never delete backup storage as part of uninstall.
+
+## Live-copy rsync handling
+
+Both local (`bin/rb-prepare-local`) and remote (`source/source-backup-prepare.sh`) preparation warn and continue only for rsync exit 24 (source files vanished during a live copy). This applies to filesystem and Docker/named-volume copies. All other nonzero rsync codes abort preparation; completed-export transfers remain strict.
+
+For an existing installation, update the local helper on the coordinator and install the updated remote helper on each source as `/usr/local/sbin/source-backup-prepare.sh` (root-owned, mode 0755). Run `bash -n` on both installed helpers before rerunning the affected backup from the coordinator. Updating only the coordinator does not update remote hosts.

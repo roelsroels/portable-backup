@@ -44,13 +44,36 @@ class InstalledTests(unittest.TestCase):
    p=shell(STUBS+FUNCTIONS+DISPATCH,'restore','server-a','latest',t);self.assertEqual(p.returncode,0,p.stderr);self.assertIn('<restore> <latest> <--host> <server-a> <--target>',p.stdout)
  def test_missing_restore_target(self):
   p=shell(STUBS+FUNCTIONS+DISPATCH,'restore','server-a','/example/target');self.assertNotEqual(p.returncode,0);self.assertIn('target directory is required',p.stderr)
- def test_local_exit24(self):
-  code=(ROOT/'bin/rb-prepare-local').read_text();function=code[code.index('run_rsync_live_copy()'):code.index('copy_one(){')]
-  for rc in [0,24,23,12]:
-   p=shell(STUBS+function+f'rsync() {{ return {rc}; }}\nrun_rsync_live_copy example')
-   self.assertEqual(p.returncode,0 if rc in [0,24] else rc)
- def test_strict_remote_retained(self):
-  text=(ROOT/'source/source-backup-prepare.sh').read_text();self.assertNotIn('run_rsync_live_copy',text);self.assertIn('rsync -aHAX',text)
+ def test_live_copy_exit_codes(self):
+  for filename,following in [('bin/rb-prepare-local','copy_one(){'),('source/source-backup-prepare.sh','copy_path() {')]:
+   code=(ROOT/filename).read_text()
+   function=code[code.index('run_rsync_live_copy()'):code.index(following)]
+   for rc in range(256):
+    with self.subTest(script=filename,rc=rc):
+     p=shell(STUBS+'log() { echo "$*"; }\n'+function+f'rsync() {{ return {rc}; }}\nrun_rsync_live_copy example\necho CONTINUED')
+     self.assertEqual(p.returncode,0 if rc in [0,24] else rc,p.stderr)
+     self.assertEqual('CONTINUED' in p.stdout,rc in [0,24])
+     self.assertEqual('WARNING:' in p.stdout,rc==24)
+     self.assertEqual('ERROR:' in p.stdout,rc not in [0,24])
+ def test_live_copy_call_sites(self):
+  for filename,start,end in [('bin/rb-prepare-local','copy_one(){','for p in "${INCLUDE_PATHS[@]}"'),('source/source-backup-prepare.sh','copy_path() {','log "Preparing')]:
+   code=(ROOT/filename).read_text()
+   helper=code[code.index('run_rsync_live_copy()'):code.index(start)]
+   copy=code[code.index(start):code.index(end)]
+   docker=code[code.index('mp="$(docker volume inspect'):code.index('docker volume inspect "$vol" >')]
+   for section in [copy,docker]:
+    self.assertIn('run_rsync_live_copy ',section)
+    self.assertNotRegex(section,r'(?m)^\s*rsync ')
+   with tempfile.TemporaryDirectory(prefix='live copy ') as t:
+    source=pathlib.Path(t)/'source path';source.mkdir()
+    for rc in [0,24,23,12]:
+     stubs=STUBS+'log() { echo "$*"; }\n'+f'rsync() {{ printf "<%s>\\n" "$@"; return {rc}; }}\n'
+     p=shell(stubs+helper+copy+'\nNEW="$1/export"; new="$NEW"; exclude_args=(--exclude=example-excluded/***); '+('copy_one' if 'local' in filename else 'copy_path')+' "$1/source path"\necho CONTINUED',t)
+     self.assertEqual(p.returncode,0 if rc in [0,24] else rc,p.stderr)
+     self.assertIn('<'+str(source)+'>',p.stdout)
+     p=shell(stubs+helper+'\nNEW="$1/export"; new="$NEW"; vol=example-volume; fixture_mount="$1/source path"; docker() { printf "%s\\n" "$fixture_mount"; };\n'+docker+'\necho CONTINUED',t)
+     self.assertEqual(p.returncode,0 if rc in [0,24] else rc,p.stderr)
+     self.assertIn('<'+str(source)+'/>',p.stdout)
  def test_mail_headers(self):
   p=shell(STUBS+FUNCTIONS+"validate_mail_header REPORT_EMAIL $'bad\\nBcc: bad'");self.assertNotEqual(p.returncode,0)
  def test_email_original_layout(self):

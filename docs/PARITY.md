@@ -2,11 +2,11 @@
 
 ## Source of truth
 
-The current runtime was copied read-only from the active coordinator and source installations. It replaces the earlier reconstruction. Twenty delivered files were compared byte-for-byte with their installed counterparts after applying a deterministic list of literal anonymization substitutions. Every comparison passed. `SOURCE-PARITY.json` records the delivered paths and sanitized hashes; the private original-to-placeholder map and original hashes are deliberately not published.
+The current runtime was copied read-only from the active coordinator and source installations. It replaces the earlier reconstruction. Twenty delivered files were compared byte-for-byte with their installed counterparts after applying a deterministic list of literal anonymization substitutions. Every baseline comparison passed. The remote helper has since received the documented live-rsync update. `SOURCE-PARITY.json` records the delivered paths and sanitized hashes; the private original-to-placeholder map and original hashes are deliberately not published.
 
 The verified files include the full administration command, common library, local preparation script, remote preparation/cleanup/status helpers, global/host/source configuration, source sudoers rule, all backup/report units and timers, and the cache environment drop-in.
 
-No runtime functions were rewritten, added or removed. Control flow, command arguments, HTML layout, compression level 10, 5/2/3 retention, 30-hour age threshold, 5% data-check setting, 80/90 storage thresholds and timer schedules are preserved. Host aliases and sensitive path/branding literals are changed consistently.
+The remote preparation script now adds the same live-rsync helper already used locally and routes filesystem and Docker-volume copies through it. Apart from this documented change, control flow, command arguments, HTML layout, compression level 10, 5/2/3 retention, 30-hour age threshold, 5% data-check setting, 80/90 storage thresholds and timer schedules are preserved. Host aliases and sensitive path/branding literals are changed consistently.
 
 ## What was anonymized
 
@@ -18,7 +18,7 @@ The package retains two explicit host choices: server-a is the remote source and
 
 ## Preserved distinctions and limitations
 
-- Local preparation tolerates only rsync exit 24. The installed remote preparation helper uses strict rsync and has no exit-24 exception. Completed-export transfers remain strict.
+- Local and remote preparation tolerate only rsync exit 24, logging a warning for vanished live source files. All other nonzero codes abort preparation. Completed-export transfers remain strict.
 - Export checksums cover `exports` and `metadata`, not all copied filesystem files.
 - The common cache fix supplies HOME and XDG_CACHE_HOME for all commands sourcing the library.
 - `verify` and post-backup checks use the configured data subset; `health` performs freshness plus a regular repository check.
