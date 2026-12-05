@@ -76,13 +76,13 @@
   },
   {
     "file": "source/source-backup-prepare.sh",
-    "sha256": "5a0fe2664ed7c02c3bb07b06c2ae85a8ca2bccb7cb011d60e74ae2bfcc953d9a",
-    "comparison": "anonymized installed source plus documented live-rsync protection for filesystem and Docker-volume copies"
+    "sha256": "e341fe58a9703a7f3561c3d49d7c2336aae1da9381b0c2f521f5105bd1a20fd0",
+    "comparison": "anonymized installed source plus documented live-rsync protection and locked logical Bayes exports"
   },
   {
     "file": "source/config/source-backup.conf",
-    "sha256": "8944d9dae357854d98ac7e8f192e09752cefbbd3ac2ba17ed2e861dc9f372dea",
-    "comparison": "matches installed source after literal anonymization"
+    "sha256": "63611d29f9ce1161862bc4f9ab5b256d3ed9783595d812ad2232fa3e93488ece",
+    "comparison": "anonymized configuration plus Bayes identity, active Sieve link and DNS trust state coverage"
   },
   {
     "file": "source/config/source-backup-extra-paths",

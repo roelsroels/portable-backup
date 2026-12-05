@@ -58,6 +58,23 @@ copy_path() {
   run_rsync_live_copy -aHAX --numeric-ids --relative "$src" "$NEW/filesystem/"
 }
 
+# Export through SpamAssassin's database lock, not just a live DBM file copy.
+export_spamassassin_bayes() {
+  local bayes_user="${BAYES_USER:-spamass-milter}"
+  local destination="$NEW/exports/spamassassin"
+
+  have sa-learn && id "$bayes_user" >/dev/null 2>&1 || return 0
+  log "Creating logical SpamAssassin Bayes export"
+  mkdir -p "$destination"
+  timeout 120 sudo -u "$bayes_user" -H sa-learn --sync
+  timeout 120 sudo -u "$bayes_user" -H sa-learn --backup \
+    > "$destination/bayes-backup.txt.tmp"
+  [[ -s "$destination/bayes-backup.txt.tmp" ]] || fail "Bayes export is empty"
+  mv "$destination/bayes-backup.txt.tmp" "$destination/bayes-backup.txt"
+  timeout 45 sudo -u "$bayes_user" -H sa-learn --dump magic \
+    > "$NEW/metadata/spamassassin-bayes.txt"
+}
+
 log "Preparing server-a export"
 
 for p in "${BASE_PATHS[@]}"; do copy_path "$p"; done
@@ -156,10 +173,7 @@ find /etc /var/lib /var/www /srv /home -xdev -type f \
   -printf '%s %u:%g %p\n' 2>/dev/null | sort -n \
   > "$NEW/metadata/sqlite-files.txt" || true
 
-if have sa-learn && id spamass-milter >/dev/null 2>&1; then
-  sudo -u spamass-milter sa-learn --dump magic \
-    > "$NEW/metadata/spamassassin-bayes.txt" 2>&1 || true
-fi
+export_spamassassin_bayes
 
 date --iso-8601=seconds > "$NEW/PREPARED_AT"
 hostname -f > "$NEW/HOSTNAME"

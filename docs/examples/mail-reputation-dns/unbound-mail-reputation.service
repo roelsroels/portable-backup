@@ -1,0 +1,26 @@
+[Unit]
+Description=Private recursive DNS for mail reputation queries
+After=network.target
+
+[Service]
+Type=notify
+User=unbound
+Group=unbound
+ExecStart=/usr/sbin/unbound -d -c /etc/unbound/mail-reputation.conf
+Restart=on-failure
+RestartSec=3s
+StateDirectory=unbound/mail-reputation
+StateDirectoryMode=0750
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target
