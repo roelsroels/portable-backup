@@ -76,7 +76,7 @@
   },
   {
     "file": "source/source-backup-prepare.sh",
-    "sha256": "e341fe58a9703a7f3561c3d49d7c2336aae1da9381b0c2f521f5105bd1a20fd0",
+    "sha256": "a8db81b87022a6b451b5954750b027f674a72473ff0fc72e208b6a8c8e0b4a08",
     "comparison": "anonymized installed source plus documented live-rsync protection and locked logical Bayes exports"
   },
   {

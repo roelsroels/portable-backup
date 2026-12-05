@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Remote mail backups now sync and export the shared Bayes database through SpamAssassin's own lock, fail on broken/empty exports, and include the personal Sieve activation link in the example configuration.
+- Bayes exports run from a service-readable directory, including when the remote backup starts in a private administrator home.
 - Added isolated export failure tests and restore-drill guidance.
 
 - Remote filesystem and Docker/named-volume preparation now uses the same permanent live-rsync protection as local preparation: exit 24 warns and continues; every other nonzero status remains fatal.

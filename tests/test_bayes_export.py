@@ -26,6 +26,7 @@ have() { return 0; }
 id() { return 0; }
 timeout() { shift; "$@"; }
 sudo() {
+  [[ "$PWD" == / ]] || return 90
   printf '%s\n' "$*" >> "$NEW/calls"
   case "${@: -1}" in
     --sync) [[ "$MODE" != sync-failure ]];;

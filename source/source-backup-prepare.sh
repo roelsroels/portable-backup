@@ -66,13 +66,17 @@ export_spamassassin_bayes() {
   have sa-learn && id "$bayes_user" >/dev/null 2>&1 || return 0
   log "Creating logical SpamAssassin Bayes export"
   mkdir -p "$destination"
-  timeout 120 sudo -u "$bayes_user" -H sa-learn --sync
-  timeout 120 sudo -u "$bayes_user" -H sa-learn --backup \
-    > "$destination/bayes-backup.txt.tmp"
-  [[ -s "$destination/bayes-backup.txt.tmp" ]] || fail "Bayes export is empty"
-  mv "$destination/bayes-backup.txt.tmp" "$destination/bayes-backup.txt"
-  timeout 45 sudo -u "$bayes_user" -H sa-learn --dump magic \
-    > "$NEW/metadata/spamassassin-bayes.txt"
+  # The backup caller may start in a directory unreadable by the service user.
+  (
+    cd /
+    timeout 120 sudo -u "$bayes_user" -H sa-learn --sync
+    timeout 120 sudo -u "$bayes_user" -H sa-learn --backup \
+      > "$destination/bayes-backup.txt.tmp"
+    [[ -s "$destination/bayes-backup.txt.tmp" ]] || fail "Bayes export is empty"
+    mv "$destination/bayes-backup.txt.tmp" "$destination/bayes-backup.txt"
+    timeout 45 sudo -u "$bayes_user" -H sa-learn --dump magic \
+      > "$NEW/metadata/spamassassin-bayes.txt"
+  )
 }
 
 log "Preparing server-a export"
