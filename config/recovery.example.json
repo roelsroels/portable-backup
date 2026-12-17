@@ -1,0 +1,42 @@
+{
+  "mount": "/mnt/backup-storage",
+  "source": "https://storage.example.invalid",
+  "destination": "/mnt/backup-storage/backups/recovery",
+  "recipient": "/etc/portable-backup/recovery-recipient.txt",
+  "files": [
+    "/etc/portable-backup/global.conf",
+    "/etc/portable-backup/hosts/server-a.conf",
+    "/etc/portable-backup/hosts/server-b.conf",
+    "/etc/portable-backup/recovery.json",
+    "/etc/portable-backup/recovery-recipient.txt",
+    "/opt/portable-backup/bin/backup",
+    "/opt/portable-backup/bin/backup-recovery",
+    "/opt/portable-backup/bin/rb-prepare-local",
+    "/opt/portable-backup/lib/common.sh",
+    "/root/.config/restic/server-a-password",
+    "/root/.config/restic/server-b-password",
+    "/root/.ssh/source-backup",
+    "/root/.ssh/config",
+    "/root/.ssh/known_hosts",
+    "/etc/systemd/system/portable-backup@.service",
+    "/etc/systemd/system/portable-backup@.service.d/environment.conf",
+    "/etc/systemd/system/portable-backup-server-a.timer",
+    "/etc/systemd/system/portable-backup-server-b.timer",
+    "/etc/systemd/system/portable-backup-report.service",
+    "/etc/systemd/system/portable-backup-report.timer",
+    "/etc/systemd/system/portable-backup-report-email.service",
+    "/etc/systemd/system/portable-backup-report-email.timer",
+    "/etc/fstab",
+    "/etc/davfs2/davfs2.conf",
+    "/etc/davfs2/secrets"
+  ],
+  "drop_in_dirs": [
+    "/etc/systemd/system/portable-backup@.service.d",
+    "/etc/systemd/system/portable-backup@server-a.service.d",
+    "/etc/systemd/system/portable-backup@server-b.service.d"
+  ],
+  "line_filters": {
+    "/etc/fstab": "^\\s*[^#\\s]+\\s+/mnt/backup-storage(?:/[^\\s]+)?\\s",
+    "/etc/davfs2/secrets": "^\\s*https://storage\\.example\\.invalid(?:/[^\\s]*)?\\s"
+  }
+}

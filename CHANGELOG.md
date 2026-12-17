@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added an optional age-encrypted recovery kit with explicit file selection, service overrides, storage source checks, trusted digest verification and safe extraction to a new directory.
+
 - Added `LOCAL_CLEAN_AFTER_CHECK` for local preparation exports. New example configurations enable cleanup after a successful check. Existing configurations without the setting keep the export.
 - Added cleanup failure and interruption tests, extra Maildir examples and optional SSH and storage access controls.
 

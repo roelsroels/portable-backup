@@ -4,3 +4,10 @@ __pycache__/
 *.key
 secrets/
 *.log
+
+# Local recovery material
+*.age
+*.age.sha256
+recovery-key*.txt
+recovery-recipient*.txt
+recovery.json

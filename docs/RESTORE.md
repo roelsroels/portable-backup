@@ -24,6 +24,8 @@ Use compatible clients/server versions and test in isolation. Raw Docker volume 
 
 ## Source or coordinator loss
 
+Before a failure, build an [encrypted coordinator recovery kit](RECOVERY-KIT.md) and verify it on a trusted recovery computer. Keep its private age identity and trusted digest separately from the storage account.
+
 Keep offline copies of repository/password locations, credentials, private configs, verified SSH keys and these instructions. Rebuild a coordinator, install this distribution, recover its private configuration, reconnect the existing mounted storage and credentials, and run snapshots/verify/restore before enabling timers. Do not initialize the recovered repository.
 
 Rebuild a source with compatible accounts/applications, restore selected files and databases in isolation, validate, then cut over services and re-enroll SSH trust. Keep independent offsite/immutable copies in case a writable repository or coordinator is compromised. Rehearse both source and coordinator loss at least annually and after major changes, recording private recovery results and credential access.

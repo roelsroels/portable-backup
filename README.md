@@ -105,6 +105,7 @@ Keep repository passwords and recovery instructions offline, and maintain an ind
 - [Installation and configuration](docs/SETUP.md)
 - [Operations, reporting, retention and locks](docs/OPERATIONS.md)
 - [Restore and disaster recovery](docs/RESTORE.md)
+- [Encrypted recovery kit for credentials, scripts and configuration](docs/RECOVERY-KIT.md)
 - [Filesystem and application exports](docs/APPLICATIONS.md)
 - [CLI and email examples](docs/examples/README.md)
 - [Security considerations](SECURITY.md)

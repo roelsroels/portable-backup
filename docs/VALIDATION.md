@@ -9,6 +9,8 @@
 - Original usage/report/email functions generated the synthetic examples; four PNG previews were rendered in Chromium and visually inspected.
 - The curated package passed the source-identity scan and archive/manifest checks.
 
+Recovery kit tests exercise filters, drop-ins, unsafe or missing inputs, storage source validation, checksum mismatch, path traversal and existing destinations. The synthetic age round trip and tampering test runs when age 1.4 or newer is available.
+
 ## Limits
 
 Command tests use local doubles for Restic, storage, systemd and sendmail; they are not full backup/restore integration tests. The original runtime was not installed or executed against live data during packaging. Neither server was modified. New Linux installation, end-to-end remote transfer, database import, mail delivery and complete recovery drills remain required before another operator deploys these anonymized examples.

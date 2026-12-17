@@ -36,6 +36,8 @@ The package retains two explicit host choices: server-a is the remote source and
 
 ## Packaging additions
 
+The optional `bin/backup-recovery` tool and `config/recovery.example.json` are separate from the original twenty-file baseline. The coordinator installer copies the tool through its existing bin directory installation. Administrators select their own files, public recipient and mounted destination. No production recovery material is included.
+
 The installer, README, operational guides, synthetic examples, tests, workflow and checksum/parity manifests were created for redistribution. They are not claimed to have been installed on the original servers. The installer leaves configuration/timer activation to the operator and preserves existing config files. It is for deploying this anonymized distribution, not for migrating live repositories that use other host/tag/path identities.
 
 A normal corrective commit replaces the reconstruction on the default branch; earlier reconstruction commits remain in Git history. No original server content is uploaded before anonymization. Neither server was modified or used to run a backup/restore test during collection.
