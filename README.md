@@ -34,10 +34,13 @@ Local files  → prepare export → rsync copy ─────┘
   → create an encrypted Restic snapshot
   → apply retention and prune unused data
   → check a configured subset of repository data
+  → clean transfer staging and the optional local preparation copy
   → report snapshot, service, timer and storage health
 ```
 
 Backup storage is mounted at `/mnt/backup-storage` in the examples. Local staging must support Linux ownership, ACLs and extended attributes and have room for both preparation and transfer copies.
+
+The local example enables [cleanup after successful checks](docs/OPERATIONS.md#local-staging-cleanup). Existing host files keep their current behavior until you set `LOCAL_CLEAN_AFTER_CHECK="yes"`. See [backup access and coverage](docs/BACKUP-ACCESS.md) for additional Maildirs, hybrid SSH and restricted storage mounts.
 
 ## Get started
 

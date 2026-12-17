@@ -17,6 +17,27 @@ A successful run copies/prepares data, verifies export/metadata checksums, write
 
 `RESTIC_CHECK_SUBSET="5%"` controls `backup verify HOST` and the post-backup check. `backup health HOST` checks freshness and regular repository integrity. For a full-data check, source the library/load the host as above and run `restic check --read-data`.
 
+## Local staging cleanup
+
+A local run builds two plaintext trees under `$STAGING_ROOT/$host`. The preparation helper publishes `export`. The coordinator copies it to `source` for Restic. Budget space for both during a run.
+
+The supplied `server-b.conf` enables the following option. On an existing coordinator edit `/etc/portable-backup/hosts/server-b.conf` to opt in.
+
+```bash
+LOCAL_CLEAN_AFTER_CHECK="yes"
+```
+
+With `yes`, both manual and scheduled runs remove `export` while holding the host lock, after checksum verification, snapshot creation, retention and the configured repository check succeed. The command checks the directory identity before transfer and again before removal. It compares HOSTNAME, PREPARED_AT, FRAMEWORK_VERSION and SHA256SUMS with the staged copy. The normal transfer cleanup then removes `source`. A missing setting or `no` keeps `export`. The remote setting `REMOTE_CLEAN_AFTER_PULL` is independent.
+
+Use a canonical absolute staging path containing only letters, digits, dots, slashes, underscores and hyphens. The host directory and export must be root-owned with mode 0700. Symlinks in the export path, a changed directory, and mounts at or below the export block cleanup. The configured repository check samples data. It does not replace a restore drill.
+
+A failure or interruption before cleanup can leave private plaintext files. Inspect the error and retry the normal job after fixing it. The next run rebuilds transfer staging and replaces the previous export when preparation succeeds. Avoid an independent cleanup timer that could race a running backup. After a successful run with cleanup enabled, check the idle directory and the log.
+
+```bash
+sudo find /var/lib/portable-backup/staging/server-b -mindepth 1 -maxdepth 1 -print
+sudo journalctl -u portable-backup@server-b.service -n 40 --no-pager
+```
+
 ## Report and email
 
 ```bash

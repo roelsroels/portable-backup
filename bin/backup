@@ -1332,6 +1332,33 @@ for snapshot in snapshots:
     printf 'Restored data: %s\n' "$target"
 }
 
+# Only the private preparation directory may be removed by local cleanup.
+rb_local_export_id() {
+    local path="$1"
+    [[ "$MODE" == local && "$host" == "$HOST_NAME" &&
+       "$host" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ &&
+       "$path" == "$STAGING_ROOT/$host/export" &&
+       "$path" =~ ^/[a-zA-Z0-9_./-]+$ && -d "$path" &&
+       "$(realpath -e -- "$path")" == "$path" &&
+       "$(stat -c '%u:%a' -- "$STAGING_ROOT/$host")" == 0:700 &&
+       "$(stat -c '%u:%a' -- "$path")" == 0:700 ]] ||
+        rb_die "Unexpected local staging path, owner or permissions" >&2
+
+    # --one-file-system alone cannot detect a same-device bind mount.
+    awk -v p="$path" '$5 == p || index($5, p "/") == 1 { exit 1 }' \
+        /proc/self/mountinfo || rb_die "Cannot safely clean a mounted export" >&2
+    stat -c '%d:%i' -- "$path"
+}
+
+rb_remove_local_export() {
+    local path="$1" expected="$2" actual
+    actual="$(rb_local_export_id "$path")"
+    [[ -n "$expected" && "$actual" == "$expected" ]] ||
+        rb_die "Local export changed during backup"
+    rm -rf --one-file-system --preserve-root=all -- "$path"
+    rb_log "Removed verified local preparation copy"
+}
+
 cmd="${1:-}"
 
 [[ -n "$cmd" ]] || {
@@ -1579,6 +1606,9 @@ run)
         require_programs restic rsync ssh sha256sum flock
     else
         require_programs restic rsync sha256sum flock
+        if [[ "${LOCAL_CLEAN_AFTER_CHECK:-no}" == yes ]]; then
+            require_programs awk cmp realpath stat
+        fi
     fi
 
     rb_lock "$host"
@@ -1623,6 +1653,10 @@ run)
                 tail -n 1
         )"
 
+        if [[ "${LOCAL_CLEAN_AFTER_CHECK:-no}" == yes ]]; then
+            local_export_id="$(rb_local_export_id "$local_export")"
+        fi
+
         rsync \
             -aHAX \
             --numeric-ids \
@@ -1659,6 +1693,13 @@ run)
     restic check \
         --read-data-subset="$RESTIC_CHECK_SUBSET"
 
+    if [[ "$MODE" == local && "${LOCAL_CLEAN_AFTER_CHECK:-no}" == yes ]]; then
+        for marker in HOSTNAME PREPARED_AT FRAMEWORK_VERSION SHA256SUMS; do
+            cmp -s -- "$stage/$marker" "$local_export/$marker" ||
+                rb_die "Local export differs from the verified staging copy"
+        done
+        rb_remove_local_export "$local_export" "$local_export_id"
+    fi
     rm -rf -- "$stage"
     rb_log "Backup complete"
     ;;

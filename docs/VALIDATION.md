@@ -3,9 +3,9 @@
 ## Completed
 
 - Read-only retrieval of active runtime/helper/config/unit files from both installed roles.
-- The 20 original-derived files have sanitized hashes in SOURCE-PARITY.json. The remote preparation entry explicitly records the subsequent live-rsync modification rather than claiming installed-source parity.
-- 15 of 16 isolated regression tests pass in the current packaging environment, including Bash syntax, parity hashes, the command surface, status/snapshots aliases, 5% verification arguments, init confirmation flag, positional restore behavior, all 256 shell exit statuses for both live-rsync helpers, filesystem and named-volume call-site execution with paths containing spaces, cache defaults, original HTML mail format/escaping, email policy and pipeline structure.
-- The pre-existing interactive restore menu test fails here because `/dev/tty` is unavailable to its child process. The original unmodified test fails identically. It remains enabled for Linux CI; no restore was performed.
+- The 20 files derived from the installations have sanitized hashes and change descriptions in `SOURCE-PARITY.json`.
+- The isolated regression suite exercises Bash syntax, parity hashes, the command surface, snapshot and restore behavior, rsync status handling, cache defaults, email rendering, Bayes exports and the backup pipeline. The interactive menu test needs an attached terminal and runs in Linux CI.
+- Staging tests run the backup dispatch against temporary fixtures. They check opt-in and upgrade behavior, host isolation, permission and path checks, directory replacement, nested mounts, checksum and marker failures, interruptions, and the ordering of snapshot creation, retention, integrity checking and cleanup.
 - Original usage/report/email functions generated the synthetic examples; four PNG previews were rendered in Chromium and visually inspected.
 - The curated package passed the source-identity scan and archive/manifest checks.
 

@@ -1,0 +1,6 @@
+# Place before broader rules in the coordinator root SSH client configuration.
+Match originalhost source.example.invalid user backup-reader
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+    IdentitiesOnly yes
+    StrictHostKeyChecking yes
+Match all

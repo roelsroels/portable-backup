@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `LOCAL_CLEAN_AFTER_CHECK` for local preparation exports. New example configurations enable cleanup after a successful check. Existing configurations without the setting keep the export.
+- Added cleanup failure and interruption tests, extra Maildir examples and optional SSH and storage access controls.
+
 - Remote mail backups now sync and export the shared Bayes database through SpamAssassin's own lock, fail on broken/empty exports, and include the personal Sieve activation link in the example configuration.
 - Bayes exports run from a service-readable directory, including when the remote backup starts in a private administrator home.
 - Added isolated export failure tests and restore-drill guidance.

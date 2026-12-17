@@ -6,13 +6,13 @@
   },
   {
     "file": "bin/backup",
-    "sha256": "cdba50911b226a3778da9788febcb7c36906752a4375349f8e0465bc0f69f888",
-    "comparison": "matches installed source after literal anonymization"
+    "sha256": "65ac0d8d04781f00e2333c24fe658d1ad291f3ca3886444f5d23976e5851bd04",
+    "comparison": "anonymized backup command with guarded post-check local export cleanup and dependency checks"
   },
   {
     "file": "lib/common.sh",
-    "sha256": "5f909eaab4eae78bf993c424758368179dbed106c9933a8deea020cd35acfbea",
-    "comparison": "matches installed source after literal anonymization"
+    "sha256": "79a97b78b8fb6ad304e4975bd52c301b4820304088f1ef06dcb5c2edbf7c2eb2",
+    "comparison": "anonymized shared library with host-scoped cleanup option validation"
   },
   {
     "file": "config/global.conf",
@@ -26,8 +26,8 @@
   },
   {
     "file": "config/hosts/server-b.conf",
-    "sha256": "a98310715e60d1194ca96a683113ae9e99b4e27ace6d5f0ca3b8d32c87a5dac3",
-    "comparison": "matches installed source after literal anonymization"
+    "sha256": "21bdedf1c367b80335052dd39ab6da2d05adbf620889418c60cf1bb1bde474de",
+    "comparison": "anonymized local example with cleanup after successful checks enabled"
   },
   {
     "file": "systemd/portable-backup-server-a.timer",
@@ -86,8 +86,8 @@
   },
   {
     "file": "source/config/source-backup-extra-paths",
-    "sha256": "a09dce6339e9739ff6bf3ccd1e7dc9c8460a214bdeb8df695d09010b3ffc9e24",
-    "comparison": "matches installed source after literal anonymization"
+    "sha256": "13ededa5540302478775e9e3d083bd3956c7fea8eac327711e1f8af2e444e141",
+    "comparison": "anonymized source paths with commented examples for additional Maildirs"
   },
   {
     "file": "source/source-backup-status.sh",

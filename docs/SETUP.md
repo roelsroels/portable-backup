@@ -10,6 +10,8 @@ sudo apt-get install bash python3 rsync openssh-client util-linux openssl zstd a
 
 Install Restic through a source that supplies the required restore features; verify its version. Configure the underlying storage filesystem/mount through your storage provider's procedure. Credentials and mount secrets belong in root-only local files, never in this repository. This package preserves the mounted directory backend, with a mountpoint check at `/mnt/backup-storage`. It does not embed provider-specific mount credentials.
 
+Local cleanup also uses GNU coreutils, awk, cmp (diffutils) and Linux `/proc/self/mountinfo`. The [cleanup setting](OPERATIONS.md#local-staging-cleanup) is enabled in the supplied local host file. The installer preserves existing host files during upgrades.
+
 ## Coordinator (server-b)
 
 ```bash
@@ -36,6 +38,8 @@ Create a dedicated `backup-reader` SSH account and install a dedicated coordinat
 Install the supplied `source/config/sudoers.conf` with `visudo -f /etc/sudoers.d/portable-backup`, then validate it with `visudo -cf /etc/sudoers.d/portable-backup`. It grants only the three named preparation/cleanup/status commands. Keep those helpers and config root-owned. The helper's export contains sensitive data; possession of this SSH credential grants access to that data. Use the same trusted-coordinator/source arrangement as intended by the scripts.
 
 Use the source config for remote filesystem scope and the coordinator host config for local scope. Replace neutral certificate/mail/application paths with your own or remove unnecessary examples. Missing source paths are skipped by the original scripts, so inspect actual exports carefully before relying on coverage.
+
+Before enabling timers, review [mailbox coverage, SSH and storage access](BACKUP-ACCESS.md). The optional SSH and systemd examples are never installed automatically.
 
 ## Initialize NEW repositories only
 

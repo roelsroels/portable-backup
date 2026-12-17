@@ -2,11 +2,17 @@
 
 ## Source of truth
 
-The current runtime was copied read-only from the active coordinator and source installations. It replaces the earlier reconstruction. Twenty delivered files were compared byte-for-byte with their installed counterparts after applying a deterministic list of literal anonymization substitutions. Every baseline comparison passed. The remote helper has since received the documented live-rsync update. `SOURCE-PARITY.json` records the delivered paths and sanitized hashes; the private original-to-placeholder map and original hashes are deliberately not published.
+The current runtime was copied read-only from the active coordinator and source installations. It replaces the earlier reconstruction. Twenty delivered files were compared byte-for-byte with their installed counterparts after applying a deterministic list of literal anonymization substitutions. Every baseline comparison passed. Subsequent runtime and configuration changes are listed below. `SOURCE-PARITY.json` records the delivered paths and sanitized hashes; the private original-to-placeholder map and original hashes are deliberately not published.
 
 The verified files include the full administration command, common library, local preparation script, remote preparation/cleanup/status helpers, global/host/source configuration, source sudoers rule, all backup/report units and timers, and the cache environment drop-in.
 
-The remote preparation script now adds the same live-rsync helper already used locally and routes filesystem and Docker-volume copies through it. Apart from this documented change, control flow, command arguments, HTML layout, compression level 10, 5/2/3 retention, 30-hour age threshold, 5% data-check setting, 80/90 storage thresholds and timer schedules are preserved. Host aliases and sensitive path/branding literals are changed consistently.
+The remote preparation script now adds the same live-rsync helper already used locally and routes filesystem and Docker-volume copies through it. The mail source also includes the documented Bayes, Sieve and DNS changes. The HTML layout, compression level 10, 5/2/3 retention, 30-hour age threshold, 5% data-check setting, 80/90 storage thresholds and timer schedules are preserved. Host aliases and sensitive path/branding literals are changed consistently.
+
+## Local cleanup and access examples
+
+The local command includes the coordinator's post-check preparation cleanup with explicit dependency checks. The host loader resets the option between hosts and rejects invalid settings. The local example enables cleanup. Existing host configurations retain the old behavior when the option is absent. See [operations](OPERATIONS.md#local-staging-cleanup).
+
+The extra paths file includes commented synthetic mailbox paths. The optional [access examples](BACKUP-ACCESS.md) document per-login SSH restrictions, root-owned backup storage and a source check for scheduled runs. The installer does not install these site-specific settings.
 
 ## What was anonymized
 

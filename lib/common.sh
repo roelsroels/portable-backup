@@ -113,7 +113,7 @@ rb_load_host() {
     unset HOST_NAME MODE
     unset RESTIC_REPOSITORY RESTIC_PASSWORD_FILE
     unset REMOTE REMOTE_SSH_KEY REMOTE_PREPARE REMOTE_CLEAN REMOTE_EXPORT
-    unset REMOTE_CLEAN_AFTER_PULL
+    unset REMOTE_CLEAN_AFTER_PULL LOCAL_CLEAN_AFTER_CHECK
     unset KEEP_DAILY KEEP_WEEKLY KEEP_MONTHLY MAX_AGE_HOURS
 
     # shellcheck disable=SC1090
@@ -130,6 +130,10 @@ rb_load_host() {
 
     case "$MODE" in
         local)
+            case "${LOCAL_CLEAN_AFTER_CHECK-no}" in
+                yes|no) ;;
+                *) rb_die "LOCAL_CLEAN_AFTER_CHECK must be yes or no in $cfg" ;;
+            esac
             ;;
         remote)
             : "${REMOTE:?REMOTE is not configured in $cfg}"

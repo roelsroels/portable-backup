@@ -1,3 +1,10 @@
 # Additional filesystem paths included in the server-a backup
 /srv
 
+# Additional Maildirs are explicit. Uncomment and adapt one path per mailbox.
+# The primary example Maildir is already selected by BACKUP_MAILDIR.
+#/home/example-user-2/Maildir
+#/home/example-user-3/Maildir
+#/home/example-user-4/Maildir
+#/home/example-user-5/Maildir
+
